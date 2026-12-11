@@ -1,1 +1,1276 @@
-<h1>Hello, ngtan369.cv</h1>
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyen Trung Tan | Embedded Systems & VLSI Design Engineer — ngtan369.cv</title>
+  <meta name="description" content="Engineering Portfolio of Nguyen Trung Tan (ngtan369.cv) — Embedded Firmware (RISC-V, ARM Cortex-M7, FOC Motor Control) & VLSI / ASIC Physical Design, FPGA Edge-AI Acceleration." />
+  
+  <!-- Google Fonts: Space Grotesk (Display), Inter (Body), JetBrains Mono (Technical Specs & Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#07090E',
+            surface: '#0D121C',
+            surfaceHover: '#131A29',
+            borderSubtle: '#1E293B',
+            cyanSignal: '#00E5FF',
+            amberSilicon: '#FFB020',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Silicon Die Grid & Oscilloscope Aesthetic */
+    :root {
+      --bg-obsidian: #07090E;
+      --bg-surface: #0D121C;
+      --border-die: #1E293B;
+      --accent-cyan: #00E5FF;
+      --accent-amber: #FFB020;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #E2E8F0;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(255, 176, 32, 0.06) 0%, transparent 40%),
+        linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphic Silicon Card */
+    .die-card {
+      background: rgba(13, 18, 28, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #1E293B;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .die-card:hover {
+      border-color: rgba(0, 229, 255, 0.42);
+      box-shadow: 0 12px 32px -12px rgba(0, 229, 255, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .die-card-amber:hover {
+      border-color: rgba(255, 176, 32, 0.45);
+      box-shadow: 0 12px 32px -12px rgba(255, 176, 32, 0.15);
+    }
+
+    /* Animated Bus Signal Flow in Hero SVG */
+    @keyframes signalDash {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+
+    .bus-flow-cyan {
+      stroke-dasharray: 6 6;
+      animation: signalDash 1.4s linear infinite;
+    }
+
+    .bus-flow-amber {
+      stroke-dasharray: 6 6;
+      animation: signalDash 1.6s linear infinite;
+    }
+
+    /* Pulse indicator */
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      70% { transform: scale(1.8); opacity: 0; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    .status-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #10B981;
+      animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07090E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Clean Print / PDF Export Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        background-image: none !important;
+      }
+      nav, .no-print, #toast-notification {
+        display: none !important;
+      }
+      .die-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .text-slate-100, .text-slate-200, .text-white {
+        color: #0f172a !important;
+      }
+      .text-slate-300, .text-slate-400 {
+        color: #334155 !important;
+      }
+      .text-cyanSignal {
+        color: #0284c7 !important;
+      }
+      .text-amberSilicon {
+        color: #b45309 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyanSignal/20 selection:text-cyanSignal">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#07090E]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Domain Badge -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center group-hover:border-cyanSignal transition-colors">
+          <!-- Custom Silicon Die + Waveform SVG Icon -->
+          <svg class="w-5 h-5 text-cyanSignal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="6" y="6" width="12" height="12" rx="2" />
+            <path d="M9 12h1.5l1-2.5 2 5 1-2.5H15" stroke="#FFB020" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-mono text-sm font-bold tracking-tight text-slate-100 group-hover:text-cyanSignal transition-colors">ngtan369.cv</span>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400 hidden sm:inline">SILICON &amp; FIRMWARE LAB</span>
+        </div>
+      </a>
+
+      <!-- Center Nav Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#projects" class="hover:text-cyanSignal transition-colors" data-i18n="navProjects">Projects</a>
+        <a href="#skills" class="hover:text-amberSilicon transition-colors" data-i18n="navSkills">Tech Stack</a>
+        <a href="#experience" class="hover:text-cyanSignal transition-colors" data-i18n="navExperience">Experience &amp; Education</a>
+        <a href="#contact" class="hover:text-amberSilicon transition-colors" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Live Status + Quick Copy Email + EN/VI Switcher -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Live Status Pill -->
+        <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/50 border border-emerald-700/40 text-emerald-300 font-mono text-[11px]">
+          <span class="relative flex h-2 w-2 status-pulse">
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          <span data-i18n="statusBadge">OPEN TO ROLES • HCMC, VN</span>
+        </div>
+
+        <!-- Copy Email Quick Button -->
+        <button
+          onclick="copyEmail()"
+          title="Copy ngtan369@gmail.com"
+          class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-200 hover:border-cyanSignal/60 transition-all cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-cyanSignal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span class="hidden sm:inline">ngtan369@gmail.com</span>
+          <span class="sm:hidden">Email</span>
+        </button>
+
+        <!-- Language Switcher (EN / VI) -->
+        <button
+          id="langToggleBtn"
+          onclick="toggleLanguage()"
+          aria-label="Toggle Language"
+          class="no-print px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono font-semibold text-amberSilicon hover:border-amberSilicon/60 transition-all cursor-pointer"
+        >
+          EN / VI
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 space-y-20">
+
+    <!-- HERO SECTION -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- Left Column: Bio & Pitch -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 font-mono text-xs">
+          <span class="text-cyanSignal font-semibold">[EMBEDDED FIRMWARE]</span>
+          <span class="text-slate-600">+</span>
+          <span class="text-amberSilicon font-semibold">[VLSI / RTL-TO-GDSII]</span>
+        </div>
+
+        <div class="space-y-2">
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[52px] font-bold tracking-tight text-white leading-[1.1]">
+            <span data-i18n="heroName">Nguyen Trung Tan</span>
+          </h1>
+          <p class="font-display text-lg sm:text-xl font-medium text-cyanSignal" data-i18n="heroRole">
+            Computer Engineering Graduate — Embedded Systems &amp; VLSI / FPGA Design Engineer
+          </p>
+        </div>
+
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl" data-i18n="heroSummary">
+          B.Eng. in Computer Engineering from <strong class="text-slate-100 font-semibold">Ho Chi Minh City University of Technology (HCMUT – VNU, GPA 3.05/4.0)</strong>. Hands-on experience bridging bare-metal C/C++ firmware (RISC-V, ARM Cortex-M7, STM32), three-phase BLDC/PMSM FOC motor control, heterogeneous FPGA Edge-AI acceleration (Kria KV260), and RTL-to-GDSII ASIC Physical Design (Sky130 PDK, OpenLane 2, Cadence).
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 pt-1 no-print">
+          <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyanSignal text-slate-950 font-semibold text-sm hover:bg-cyan-300 transition-all shadow-lg shadow-cyanSignal/20">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+            </svg>
+            <span data-i18n="btnExploreProjects">Explore Silicon &amp; Firmware Projects</span>
+          </a>
+
+          <a href="https://github.com/ngtan369" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm transition-all">
+            <svg class="w-4 h-4 text-slate-300" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>github.com/ngtan369</span>
+          </a>
+
+          <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-slate-800 text-slate-300 font-medium text-sm transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-amberSilicon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span data-i18n="btnPrint">Export PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Heterogeneous SoC & Silicon Die Block Diagram -->
+      <div class="lg:col-span-5">
+        <div class="die-card rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amberSilicon"></span>
+              <span class="font-mono text-xs font-semibold text-slate-200">SOC_SILICON_TOPOLOGY.SVG</span>
+            </div>
+            <span class="font-mono text-[11px] text-cyanSignal bg-cyanSignal/10 border border-cyanSignal/30 px-2 py-0.5 rounded">CLK: 100MHz / Fmax 132.2MHz</span>
+          </div>
+
+          <!-- Interactive Architecture Diagram -->
+          <svg viewBox="0 0 440 310" class="w-full h-auto select-none" role="img" aria-label="Heterogeneous SoC and ASIC Physical Design Block Diagram">
+            <defs>
+              <linearGradient id="psGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0F172A" />
+                <stop offset="100%" stop-color="#1E293B" />
+              </linearGradient>
+              <linearGradient id="plGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#082F49" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#0F172A" />
+              </linearGradient>
+              <linearGradient id="asicGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#451A03" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#0F172A" />
+              </linearGradient>
+            </defs>
+
+            <!-- Outer Die Frame -->
+            <rect x="6" y="6" width="428" height="298" rx="12" fill="#070B12" stroke="#1E293B" stroke-width="1.5" />
+
+            <!-- Top Domain: Processing System (ARM PS / MCU) -->
+            <rect x="20" y="20" width="400" height="62" rx="8" fill="url(#psGrad)" stroke="#334155" stroke-width="1.2" />
+            <text x="32" y="40" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">HOST / EMBEDDED CONTROL PLANE</text>
+            <text x="32" y="59" fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">ARM Cortex-A53 (Linux/PS) &amp; Cortex-M7 (FOC)</text>
+            <rect x="318" y="34" width="90" height="28" rx="6" fill="#0F172A" stroke="#00E5FF" stroke-opacity="0.5" />
+            <text x="363" y="52" text-anchor="middle" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">DDR4 / DMA</text>
+
+            <!-- Interconnect Bus Lines -->
+            <line x1="125" y1="82" x2="125" y2="116" stroke="#00E5FF" stroke-width="2" class="bus-flow-cyan" />
+            <line x1="315" y1="82" x2="315" y2="116" stroke="#FFB020" stroke-width="2" class="bus-flow-amber" />
+            <rect x="70" y="90" width="110" height="18" rx="4" fill="#07090E" stroke="#00E5FF" stroke-width="1" />
+            <text x="125" y="102" text-anchor="middle" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="9.5">AXI4-Lite / Mailbox</text>
+            <rect x="255" y="90" width="120" height="18" rx="4" fill="#07090E" stroke="#FFB020" stroke-width="1" />
+            <text x="315" y="102" text-anchor="middle" fill="#FFB020" font-family="JetBrains Mono, monospace" font-size="9.5">AXI4-Stream (INT8)</text>
+
+            <!-- Middle Domain: Programmable Logic (Kria KV260 FPGA) -->
+            <rect x="20" y="116" width="400" height="98" rx="8" fill="url(#plGrad)" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1.2" />
+            <text x="32" y="135" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">FPGA PROGRAMMABLE LOGIC (KRIA KV260)</text>
+
+            <!-- Sub-block 1: RISC-V Core -->
+            <rect x="32" y="145" width="165" height="56" rx="6" fill="#0B111E" stroke="#38BDF8" stroke-width="1" />
+            <text x="42" y="164" fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">RISC-V CV32E40P</text>
+            <text x="42" y="179" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">PULP DSP + Bare-Metal C</text>
+            <text x="42" y="192" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="9">Power: 23 mW (0.8%)</text>
+
+            <!-- Bus between RISC-V and CNN Accel -->
+            <line x1="197" y1="173" x2="225" y2="173" stroke="#00E5FF" stroke-width="2" class="bus-flow-cyan" />
+
+            <!-- Sub-block 2: Custom CNN Accelerator -->
+            <rect x="225" y="145" width="183" height="56" rx="6" fill="#0B111E" stroke="#FFB020" stroke-width="1" />
+            <text x="235" y="164" fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Conv-CNN v2.1 (72 PE)</text>
+            <text x="235" y="179" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">LineBuf • 3x3 MAC • ReLU</text>
+            <text x="235" y="192" fill="#FFB020" font-family="JetBrains Mono, monospace" font-size="9">Power: 86 mW • Bit-Exact</text>
+
+            <!-- Bottom Domain: ASIC Physical Design Flow -->
+            <rect x="20" y="226" width="400" height="66" rx="8" fill="url(#asicGrad)" stroke="#FFB020" stroke-opacity="0.55" stroke-width="1.2" />
+            <text x="32" y="245" fill="#FFB020" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">ASIC RTL-TO-GDSII FLOW (SKY130 PDK • OPENLANE 2 • CADENCE)</text>
+            <text x="32" y="264" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10.5">Synth → Floorplan → Power Grid → CTS → Route → STA</text>
+            <text x="32" y="280" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">✓ WNS: +2.437 ns   ✓ TNS: 0 ns   ✓ DRC/LVS: 0 Violations</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFIED HARDWARE & ENGINEERING METRICS STRIP -->
+    <section aria-label="Verified Engineering Metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="die-card rounded-xl p-4 sm:p-5">
+        <div class="font-mono text-xs text-slate-400 uppercase tracking-wider" data-i18n="metric1Label">Achieved Fmax (KV260)</div>
+        <div class="font-display text-2xl sm:text-3xl font-bold text-cyanSignal mt-1">132.2 MHz</div>
+        <div class="font-mono text-[11px] text-emerald-400 mt-1" data-i18n="metric1Sub">WNS +2.437 ns @ 100 MHz</div>
+      </div>
+
+      <div class="die-card die-card-amber rounded-xl p-4 sm:p-5">
+        <div class="font-mono text-xs text-slate-400 uppercase tracking-wider" data-i18n="metric2Label">Custom Logic Power</div>
+        <div class="font-display text-2xl sm:text-3xl font-bold text-amberSilicon mt-1">109 mW</div>
+        <div class="font-mono text-[11px] text-slate-300 mt-1" data-i18n="metric2Sub">86 mW CNN + 23 mW RISC-V</div>
+      </div>
+
+      <div class="die-card rounded-xl p-4 sm:p-5">
+        <div class="font-mono text-xs text-slate-400 uppercase tracking-wider" data-i18n="metric3Label">ASIC Physical Sign-Off</div>
+        <div class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">0 DRC/LVS</div>
+        <div class="font-mono text-[11px] text-cyanSignal mt-1" data-i18n="metric3Sub">CV32E40P on Sky130nm</div>
+      </div>
+
+      <div class="die-card die-card-amber rounded-xl p-4 sm:p-5">
+        <div class="font-mono text-xs text-slate-400 uppercase tracking-wider" data-i18n="metric4Label">Academic &amp; English</div>
+        <div class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">GPA 3.05</div>
+        <div class="font-mono text-[11px] text-amberSilicon mt-1">HCMUT • TOEIC 720/990</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SHOWCASE WITH TRACK FILTER -->
+    <section id="projects" class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-5">
+        <div>
+          <div class="font-mono text-xs text-cyanSignal uppercase tracking-widest mb-1" data-i18n="projectsEyebrow">// SILICON, FPGA &amp; EMBEDDED SYSTEMS</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white" data-i18n="projectsTitle">Featured Engineering Projects</h2>
+        </div>
+
+        <!-- Interactive Filter Tabs -->
+        <div class="no-print inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-slate-900/90 border border-slate-800" role="tablist">
+          <button
+            onclick="filterProjects('all', this)"
+            class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-cyanSignal text-slate-950 transition-all cursor-pointer"
+            data-i18n="filterAll"
+          >
+            All Engineering (6)
+          </button>
+          <button
+            onclick="filterProjects('vlsi', this)"
+            class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white transition-all cursor-pointer"
+            data-i18n="filterVlsi"
+          >
+            VLSI &amp; FPGA
+          </button>
+          <button
+            onclick="filterProjects('embedded', this)"
+            class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white transition-all cursor-pointer"
+            data-i18n="filterEmbedded"
+          >
+            Embedded &amp; Motor Control
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- PROJECT 1: Flagship Capstone (FPGA + RISC-V + CNN Accelerator) -->
+        <article data-track="vlsi embedded" class="project-card die-card rounded-2xl p-6 md:col-span-2 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-amberSilicon/15 border border-amberSilicon/40 text-amberSilicon font-mono text-[11px] font-semibold">FLAGSHIP CAPSTONE • FPGA &amp; SOC</span>
+                <span class="px-2.5 py-1 rounded-md bg-cyanSignal/10 border border-cyanSignal/30 text-cyanSignal font-mono text-[11px]">AMD Kria KV260</span>
+              </div>
+              <span class="font-mono text-xs text-slate-400">Nov 2025 – May 2026</span>
+            </div>
+
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white" data-i18n="p1Title">
+                Heterogeneous RISC-V Edge-AI Accelerator on AMD Kria KV260 FPGA
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed" data-i18n="p1Desc">
+                Architected a 3-tier heterogeneous SoC on Zynq UltraScale+ MPSoC combining quad-core ARM Cortex-A53 (PS) with an OpenHW CV32E40P RISC-V soft-core (with PULP DSP extensions) and a custom INT8 CNN hardware accelerator in Programmable Logic (PL). Supports dynamic model swapping via ABI v2.0 without FPGA re-synthesis.
+              </p>
+            </div>
+
+            <!-- Technical Bullet Highlights -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-start gap-2">
+                  <span class="text-cyanSignal font-mono mt-0.5">▹</span>
+                  <span data-i18n="p1B1"><strong class="text-slate-100">Custom CNN Datapath (72 PE):</strong> Designed 2-bank Line Buffer, 3×3 sliding window, 9×9 PE MAC array, Adder Tree, folded-bias ReLU &amp; INT8 Requantizer, and 2×2 MaxPooling controlled by a 6-state FSM.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-cyanSignal font-mono mt-0.5">▹</span>
+                  <span data-i18n="p1B2"><strong class="text-slate-100">High-Bandwidth AXI4 &amp; IPC:</strong> Built AXI4-Lite control registers, AXI4-Stream + AXI-DMA (MM2S/S2MM) weight/feature streaming between DDR4 and on-chip BRAM, and BRAM Mailbox synchronization between ARM and RISC-V.</span>
+                </li>
+              </ul>
+
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-start gap-2">
+                  <span class="text-amberSilicon font-mono mt-0.5">▹</span>
+                  <span data-i18n="p1B3"><strong class="text-slate-100">Timing &amp; Resource Efficiency:</strong> Closed timing at 100 MHz (WNS +2.437 ns, TNS 0 ns across 127,111 endpoints, Fmax ~132.2 MHz) using only 28% LUT (33,183) and 3% DSP48E2 (37 blocks).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-amberSilicon font-mono mt-0.5">▹</span>
+                  <span data-i18n="p1B4"><strong class="text-slate-100">Bit-Exact INT8 Inference:</strong> Deployed quantized VGG-Tiny &amp; VGG-A models via TensorFlow PTQ → C weight blobs, achieving 91.72% accuracy on Cats vs Dogs and 81.88% on ImageNette with 0% quantization gap vs TFLite.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Interactive Vivado Hardware Telemetry Drawer Toggle -->
+            <div class="pt-2">
+              <button
+                onclick="toggleTelemetryDrawer()"
+                class="no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amberSilicon/60 text-xs font-mono text-amberSilicon transition-all cursor-pointer"
+              >
+                <svg id="telemetryChevron" class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+                <span data-i18n="btnTelemetry">Inspect Vivado Post-Implementation Utilization &amp; Power Report</span>
+              </button>
+
+              <!-- Expandable Telemetry Panel -->
+              <div id="telemetryDrawer" class="hidden mt-4 p-4 rounded-xl bg-[#070A10] border border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- FPGA Resource Utilization Bars -->
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-semibold text-slate-200">POST-IMPLEMENTATION UTILIZATION (KV260)</span>
+                    <span class="font-mono text-[11px] text-emerald-400">Timing Met (WNS +2.437 ns)</span>
+                  </div>
+                  <div class="space-y-2.5 font-mono text-xs">
+                    <div>
+                      <div class="flex justify-between text-slate-300 mb-1"><span>BRAM (126 tiles — I/D-RAM &amp; Weights)</span><span class="text-amberSilicon">88%</span></div>
+                      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-amberSilicon rounded-full" style="width: 88%"></div></div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-slate-300 mb-1"><span>LUT (33,183 — Logic &amp; INT8 MACs)</span><span class="text-cyanSignal">28%</span></div>
+                      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-cyanSignal rounded-full" style="width: 28%"></div></div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-slate-300 mb-1"><span>Flip-Flops (FF)</span><span class="text-cyanSignal">15%</span></div>
+                      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-cyanSignal rounded-full" style="width: 15%"></div></div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-slate-300 mb-1"><span>LUTRAM (Bias Storage)</span><span class="text-cyanSignal">5%</span></div>
+                      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-cyanSignal rounded-full" style="width: 5%"></div></div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-slate-300 mb-1"><span>DSP48E2 (37 blocks — Requantize)</span><span class="text-emerald-400">3%</span></div>
+                      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width: 3%"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- On-Chip Power & Thermal Breakdown -->
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-semibold text-slate-200">ON-CHIP POWER &amp; THERMAL TELEMETRY</span>
+                    <span class="font-mono text-[11px] text-cyanSignal">Tj: 32.0°C (Margin 53.0°C)</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5 font-mono text-xs">
+                    <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+                      <div class="text-slate-400 text-[11px]">Conv-CNN (72 PE)</div>
+                      <div class="text-amberSilicon font-bold text-base mt-0.5">86 mW (2.8%)</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+                      <div class="text-slate-400 text-[11px]">RISC-V CV32E40P</div>
+                      <div class="text-cyanSignal font-bold text-base mt-0.5">23 mW (0.8%)</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+                      <div class="text-slate-400 text-[11px]">Interconnect &amp; BRAM</div>
+                      <div class="text-slate-200 font-bold text-base mt-0.5">0.50 W (16.5%)</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+                      <div class="text-slate-400 text-[11px]">ARM Cortex-A53 PS</div>
+                      <div class="text-slate-200 font-bold text-base mt-0.5">2.42 W (79.9%)</div>
+                    </div>
+                  </div>
+                  <p class="font-mono text-[11px] text-slate-400">
+                    Total Board Power: 3.029 W • Custom PL Logic consumes only ~109 mW total.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech Tags -->
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80 font-mono text-[11px]">
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">Verilog HDL</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">RISC-V (CV32E40P)</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">AXI4 / AXI-DMA</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">Xilinx Vivado</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">Bare-Metal C</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">INT8 Quantization</span>
+          </div>
+        </article>
+
+        <!-- PROJECT 2: ASIC Physical Design (CV32E40P) -->
+        <article data-track="vlsi" class="project-card die-card die-card-amber rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-amberSilicon/15 border border-amberSilicon/40 text-amberSilicon font-mono text-[11px] font-semibold">ASIC PHYSICAL DESIGN</span>
+              <span class="font-mono text-xs text-slate-400">SkyWater 130nm</span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-white" data-i18n="p2Title">
+              RTL-to-GDSII Physical Implementation of RISC-V Core (CV32E40P)
+            </h3>
+
+            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="p2Desc">
+              Executed complete ASIC physical design flow from synthesized netlist to sign-off GDSII layout for the industrial 4-stage pipeline OpenHW CV32E40P processor targeting Sky130 PDK.
+            </p>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300 pt-1">
+              <li class="flex items-start gap-2">
+                <span class="text-amberSilicon font-mono mt-0.5">▹</span>
+                <span data-i18n="p2B1">Engineered Floorplan aspect ratio, macro/pin placement, and multi-layer VDD/VSS Power Grid rings to eliminate IR-drop hotspots and ensure congestion-free routing.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-amberSilicon font-mono mt-0.5">▹</span>
+                <span data-i18n="p2B2">Performed Clock Tree Synthesis (CTS) and analyzed Static Timing Analysis (STA) reports, iteratively refining SDC constraints to resolve critical path delays in the 4-stage pipeline and multiplier blocks.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-amberSilicon font-mono mt-0.5">▹</span>
+                <span data-i18n="p2B3">Achieved clean physical verification sign-off with <strong class="text-emerald-400">0 DRC and 0 LVS violations</strong>.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-800/80 font-mono text-[11px]">
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-amberSilicon border border-slate-800">OpenLane 2</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">Sky130 PDK</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">STA &amp; SDC</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">Floorplan / CTS</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">Tcl Scripting</span>
+          </div>
+        </article>
+
+        <!-- PROJECT 3: Three-Phase BLDC/PMSM FOC Motor Control -->
+        <article data-track="embedded" class="project-card die-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-cyanSignal/15 border border-cyanSignal/40 text-cyanSignal font-mono text-[11px] font-semibold">EMBEDDED &amp; MOTOR CONTROL</span>
+              <span class="font-mono text-xs text-slate-400">Nov 2026 – Dec 2026</span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-white" data-i18n="p3Title">
+              Three-Phase BLDC/PMSM Field-Oriented Control (FOC) Firmware
+            </h3>
+
+            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="p3Desc">
+              Developed and validated real-time motor control firmware during Embedded Systems Internship at <strong class="text-slate-100">FIAI Limited Company (HEVOAUTO)</strong> on automotive-grade ST Stellar SR5E1E7 (ARM Cortex-M7).
+            </p>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300 pt-1">
+              <li class="flex items-start gap-2">
+                <span class="text-cyanSignal font-mono mt-0.5">▹</span>
+                <span data-i18n="p3B1">Integrated Field-Oriented Control (FOC) loop with Clarke/Park transforms, PI current regulators, and SVPWM modulation driving an STDRIVE601 3-phase inverter stage.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-cyanSignal font-mono mt-0.5">▹</span>
+                <span data-i18n="p3B2">Implemented Hall sensor electrical angle calibration, ADC current-sense synchronization, and hardware fault/over-current protection routines.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-cyanSignal font-mono mt-0.5">▹</span>
+                <span data-i18n="p3B3">Executed bench validation measuring dynamic torque response, power consumption, and thermal/safety operating boundaries.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-800/80 font-mono text-[11px]">
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-cyanSignal border border-slate-800">ARM Cortex-M7 (SR5E1E7)</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">FOC / SVPWM</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">STDRIVE601</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">StellarStudio</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">Embedded C</span>
+          </div>
+        </article>
+
+        <!-- PROJECT 4: 8-Bit RISC CPU & Digital Clock RTL -->
+        <article data-track="vlsi" class="project-card die-card die-card-amber rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-amberSilicon/15 border border-amberSilicon/40 text-amberSilicon font-mono text-[11px] font-semibold">DIGITAL RTL &amp; CADENCE</span>
+              <span class="font-mono text-xs text-slate-400">Verilog • Cadence • Vivado</span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-white" data-i18n="p4Title">
+              8-Bit RISC CPU Architecture &amp; FPGA Digital Clock RTL
+            </h3>
+
+            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="p4Desc">
+              Designed custom RTL digital systems from behavioral Verilog modeling and waveform verification to Cadence physical implementation and FPGA board deployment.
+            </p>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300 pt-1">
+              <li class="flex items-start gap-2">
+                <span class="text-amberSilicon font-mono mt-0.5">▹</span>
+                <span data-i18n="p4B1"><strong class="text-slate-100">8-Bit RISC Processor:</strong> Architected decoupled Datapath and FSM Control Unit (Program Counter, ALU, Accumulator, Instruction Decoder, Memory) supporting 8 core opcodes, verified in Cadence Innovus flow.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-amberSilicon font-mono mt-0.5">▹</span>
+                <span data-i18n="p4B2"><strong class="text-slate-100">Arty Z7 Real-Time Clock:</strong> Synthesized precision clock divider, BCD counters, and time-multiplexed 7-segment display controller in Verilog HDL on Digilent Arty Z7 FPGA.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-800/80 font-mono text-[11px]">
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-amberSilicon border border-slate-800">Verilog HDL</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">Cadence Innovus</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">FSM &amp; Datapath</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">Arty Z7 FPGA</span>
+          </div>
+        </article>
+
+        <!-- PROJECT 5: STM32 & ESP32 Bare-Metal Drivers & Secure Access Control -->
+        <article data-track="embedded" class="project-card die-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-cyanSignal/15 border border-cyanSignal/40 text-cyanSignal font-mono text-[11px] font-semibold">BARE-METAL DRIVERS &amp; IOT</span>
+              <span class="font-mono text-xs text-slate-400">STM32 • ESP32 • FreeRTOS</span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-white" data-i18n="p5Title">
+              STM32 Bare-Metal Peripheral Drivers &amp; Secure Access Control
+            </h3>
+
+            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="p5Desc">
+              Built register-level C/C++ device drivers and dual-MCU edge telemetry systems combining deterministic STM32 local control with ESP32 wireless connectivity.
+            </p>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300 pt-1">
+              <li class="flex items-start gap-2">
+                <span class="text-cyanSignal font-mono mt-0.5">▹</span>
+                <span data-i18n="p5B1">Wrote custom bare-metal C libraries for MFRC522 RFID (SPI) and LCD1602 (I2C) on STM32, bridged via UART to ESP32 for real-time server access logging and OTA updates.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-cyanSignal font-mono mt-0.5">▹</span>
+                <span data-i18n="p5B2">Developed industrial embedded C/C++ firmware modules during internship at Lotus Vietnam Electronic Co. (May – Aug 2025).</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-800/80 font-mono text-[11px]">
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-cyanSignal border border-slate-800">STM32CubeIDE</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">SPI / I2C / UART</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">FreeRTOS</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">ESP-IDF / PlatformIO</span>
+          </div>
+        </article>
+
+        <!-- PROJECT 6: POSIX Multithreaded OS Simulator -->
+        <article data-track="embedded" class="project-card die-card rounded-2xl p-6 md:col-span-2 flex flex-col justify-between space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-200 font-mono text-[11px] font-semibold">SYSTEMS PROGRAMMING • LINUX KERNEL CONCEPTS</span>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-2" data-i18n="p6Title">
+                POSIX Multithreaded Operating System &amp; Virtual Memory Simulator
+              </h3>
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded bg-slate-900 text-cyanSignal border border-slate-800">C / Linux</span>
+              <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">POSIX Threads</span>
+              <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">Paging &amp; TLB</span>
+            </div>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed" data-i18n="p6Desc">
+            Implemented an OS kernel simulator in C modeling multi-level virtual memory paging, TLB address translation cache, preemptive CPU scheduling queues, and synchronized concurrent process execution via <code class="font-mono text-cyanSignal">pthread</code> mutexes and condition variables.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS MATRIX (4 ENGINEERING PILLARS) -->
+    <section id="skills" class="space-y-8">
+      <div>
+        <div class="font-mono text-xs text-amberSilicon uppercase tracking-widest mb-1" data-i18n="skillsEyebrow">// EDA FLOWS, SILICON &amp; FIRMWARE TOOLCHAIN</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white" data-i18n="skillsTitle">Technical Competency Matrix</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Pillar 1: VLSI & ASIC Physical Design -->
+        <div class="die-card die-card-amber rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amberSilicon/10 border border-amberSilicon/30 flex items-center justify-center text-amberSilicon">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white" data-i18n="skillCat1">VLSI &amp; ASIC Physical Design</h3>
+              <p class="font-mono text-xs text-amberSilicon">RTL-to-GDSII • Sign-Off</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">RTL-to-GDSII Flow</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">Floorplanning &amp; Power Grid</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">Placement &amp; CTS</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">Routing &amp; DRC/LVS</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">Static Timing Analysis (STA)</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">SDC Constraints</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-amberSilicon">OpenLane 2</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-amberSilicon">Cadence Innovus</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">SkyWater 130nm PDK</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">CMOS Fundamentals</span>
+          </div>
+        </div>
+
+        <!-- Pillar 2: Digital Logic & FPGA Architecture -->
+        <div class="die-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-cyanSignal/10 border border-cyanSignal/30 flex items-center justify-center text-cyanSignal">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white" data-i18n="skillCat2">Digital Logic &amp; FPGA Architecture</h3>
+              <p class="font-mono text-xs text-cyanSignal">RTL Design • Hardware Accelerators</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-cyanSignal">Verilog HDL</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-cyanSignal">SystemVerilog</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">Xilinx Vivado</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">AXI4 / AXI4-Lite / AXI-Stream</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">AXI-DMA (MM2S / S2MM)</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">RISC-V ISA (CV32E40P)</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">SIMD &amp; CNN Accelerators</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">AMD Kria KV260 / Arty Z7</span>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Embedded Systems & Motor Control -->
+        <div class="die-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-cyanSignal/10 border border-cyanSignal/30 flex items-center justify-center text-cyanSignal">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white" data-i18n="skillCat3">Embedded Firmware &amp; Motor Control</h3>
+              <p class="font-mono text-xs text-cyanSignal">Real-Time MCUs • Bare-Metal &amp; RTOS</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-cyanSignal">Bare-Metal C / C++</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">ARM Cortex-M7 (ST Stellar)</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">STM32 &amp; ESP32</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">BLDC / PMSM FOC</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">SVPWM &amp; Hall Calibration</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">FreeRTOS &amp; Yocto Project</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">SPI / I2C / UART / CAN</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">Schematic &amp; PCB Analysis</span>
+          </div>
+        </div>
+
+        <!-- Pillar 4: Scripting, Linux & Dev Environments -->
+        <div class="die-card die-card-amber rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amberSilicon/10 border border-amberSilicon/30 flex items-center justify-center text-amberSilicon">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white" data-i18n="skillCat4">EDA Automation, Scripting &amp; Tooling</h3>
+              <p class="font-mono text-xs text-amberSilicon">Linux Workflow • Verification</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-amberSilicon">Python (TensorFlow / NumPy)</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-amberSilicon">Tcl / Bash / Perl</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">Linux (Ubuntu / WSL2)</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">Git &amp; RISC-V GCC</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">StellarStudio</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">STM32CubeIDE</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200">ESP-IDF / PlatformIO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE, EDUCATION & CREDENTIALS TIMELINE -->
+    <section id="experience" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Experience Column (7 cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        <div>
+          <div class="font-mono text-xs text-cyanSignal uppercase tracking-widest mb-1" data-i18n="expEyebrow">// INDUSTRY &amp; ACADEMIC LEADERSHIP</div>
+          <h2 class="font-display text-2xl font-bold text-white" data-i18n="expTitle">Engineering Experience</h2>
+        </div>
+
+        <div class="relative pl-6 border-l border-slate-800 space-y-8">
+          <!-- Role 1 -->
+          <div class="relative">
+            <span class="absolute -left-[29px] top-1.5 w-3 h-3 rounded-full bg-cyanSignal ring-4 ring-[#07090E]"></span>
+            <div class="die-card rounded-xl p-5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display text-base sm:text-lg font-bold text-white" data-i18n="exp1Role">Embedded Systems Intern</h3>
+                <span class="font-mono text-xs text-cyanSignal bg-cyanSignal/10 px-2.5 py-0.5 rounded">Nov 2026 – Dec 2026</span>
+              </div>
+              <div class="font-mono text-xs text-slate-400">FIAI Limited Company – HEVOAUTO • Ho Chi Minh City</div>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300 pt-1">
+                <li data-i18n="exp1B1">• Integrated three-phase Field-Oriented Control (FOC) algorithms for BLDC/PMSM motors on ST Stellar SR5E1E7 (ARM Cortex-M7).</li>
+                <li data-i18n="exp1B2">• Conducted hardware-in-the-loop operational stability, power consumption, and safety boundary verification.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="relative">
+            <span class="absolute -left-[29px] top-1.5 w-3 h-3 rounded-full bg-amberSilicon ring-4 ring-[#07090E]"></span>
+            <div class="die-card die-card-amber rounded-xl p-5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display text-base sm:text-lg font-bold text-white" data-i18n="exp2Role">Embedded C/C++ Firmware Intern</h3>
+                <span class="font-mono text-xs text-amberSilicon bg-amberSilicon/10 px-2.5 py-0.5 rounded">May 2025 – Aug 2025</span>
+              </div>
+              <div class="font-mono text-xs text-slate-400">Lotus Vietnam Electronic-Services-Trading-Manufacturing Co. • HCMC</div>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300 pt-1">
+                <li data-i18n="exp2B1">• Developed and debugged embedded C/C++ firmware modules for microcontroller-based electronic &amp; IoT devices.</li>
+                <li data-i18n="exp2B2">• Implemented low-level peripheral communication routines (SPI, I2C, UART) and hardware bring-up diagnostics.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 3 -->
+          <div class="relative">
+            <span class="absolute -left-[29px] top-1.5 w-3 h-3 rounded-full bg-slate-500 ring-4 ring-[#07090E]"></span>
+            <div class="die-card rounded-xl p-5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display text-base sm:text-lg font-bold text-white" data-i18n="exp3Role">Active Member — Digital Logic &amp; Verilog</h3>
+                <span class="font-mono text-xs text-slate-300 bg-slate-800 px-2.5 py-0.5 rounded">Jun 2023 – Jun 2025</span>
+              </div>
+              <div class="font-mono text-xs text-slate-400">Computer Engineering Academy Club (CEAC – HCMUT)</div>
+              <p class="text-xs sm:text-sm text-slate-300 pt-1" data-i18n="exp3B1">
+                Participated in hardware logic design workshops, Verilog HDL training labs, and peer mentoring in computer architecture.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education & Certifications Column (5 cols) -->
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <div class="font-mono text-xs text-amberSilicon uppercase tracking-widest mb-1" data-i18n="eduEyebrow">// ACADEMIC CREDENTIALS</div>
+          <h2 class="font-display text-2xl font-bold text-white" data-i18n="eduTitle">Education &amp; Certifications</h2>
+        </div>
+
+        <!-- Degree Card -->
+        <div class="die-card die-card-amber rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded bg-amberSilicon/15 border border-amberSilicon/40 text-amberSilicon font-mono text-[11px] font-semibold">B.ENG. DEGREE</span>
+            <span class="font-mono text-xs text-slate-400">2022 – 2026</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white" data-i18n="eduUni">
+            Ho Chi Minh City University of Technology (HCMUT – VNU)
+          </h3>
+          <p class="text-sm text-cyanSignal font-medium" data-i18n="eduMajor">
+            Bachelor of Engineering in Computer Engineering (Full-Time)
+          </p>
+          <div class="grid grid-cols-2 gap-3 pt-2 font-mono text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
+              <div class="text-slate-400 text-[10px]">CUMULATIVE GPA</div>
+              <div class="text-white font-bold text-sm mt-0.5">3.05 / 4.00</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
+              <div class="text-slate-400 text-[10px]">CLASSIFICATION</div>
+              <div class="text-emerald-400 font-bold text-sm mt-0.5" data-i18n="eduRank">Good (Khá)</div>
+            </div>
+          </div>
+          <p class="font-mono text-[11px] text-slate-400 pt-1">
+            Graduation Eligibility Certified: July 2026 • Student ID: 2213063
+          </p>
+        </div>
+
+        <!-- Certifications Card -->
+        <div class="die-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-display text-base font-bold text-white uppercase tracking-wide" data-i18n="certTitle">Verified Certifications &amp; Training</h3>
+
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-display font-semibold text-sm text-white">ETS TOEIC Listening &amp; Reading</div>
+                <div class="font-mono text-xs text-slate-400 mt-0.5">Listening: 380 • Reading: 340 (Valid thru Jan 2027)</div>
+              </div>
+              <span class="font-mono text-xs font-bold text-cyanSignal bg-cyanSignal/10 border border-cyanSignal/30 px-2.5 py-1 rounded shrink-0">720 / 990</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-display font-semibold text-sm text-white">ASIC Synthesis – STA – Physical Design (PD)</div>
+                <div class="font-mono text-xs text-slate-400 mt-0.5">Cadence + Synopsys RTL-to-GDSII Flow</div>
+              </div>
+              <span class="font-mono text-[11px] font-semibold text-amberSilicon bg-amberSilicon/10 border border-amberSilicon/30 px-2 py-1 rounded shrink-0">EDA FLOW</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECT CONTACT & FOOTER -->
+    <footer id="contact" class="die-card rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <div class="font-mono text-xs text-cyanSignal uppercase tracking-widest">// INITIATE CONNECTION</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white" data-i18n="contactTitle">
+            Ready for Embedded Firmware &amp; VLSI Engineering Roles
+          </h2>
+          <p class="text-slate-300 text-sm" data-i18n="contactDesc">
+            Available for full-time positions in Embedded Software/Firmware, Motor Control, FPGA Design, and ASIC Physical Design in Ho Chi Minh City or remote.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs shrink-0">
+          <button
+            onclick="copyEmail()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyanSignal text-left transition-all cursor-pointer"
+          >
+            <span class="text-cyanSignal font-bold">@</span>
+            <div>
+              <div class="text-slate-400 text-[10px]">EMAIL (CLICK TO COPY)</div>
+              <div class="text-slate-100 font-semibold">ngtan369@gmail.com</div>
+            </div>
+          </button>
+
+          <a
+            href="tel:+84865413245"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amberSilicon text-left transition-all"
+          >
+            <span class="text-amberSilicon font-bold">#</span>
+            <div>
+              <div class="text-slate-400 text-[10px]">PHONE / ZALO</div>
+              <div class="text-slate-100 font-semibold">(+84) 0865 413 245</div>
+            </div>
+          </a>
+
+          <a
+            href="https://github.com/ngtan369"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyanSignal text-left transition-all"
+          >
+            <span class="text-cyanSignal font-bold">&lt;/&gt;</span>
+            <div>
+              <div class="text-slate-400 text-[10px]">GITHUB</div>
+              <div class="text-slate-100 font-semibold">github.com/ngtan369</div>
+            </div>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/tannguyen369"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amberSilicon text-left transition-all"
+          >
+            <span class="text-amberSilicon font-bold">in</span>
+            <div>
+              <div class="text-slate-400 text-[10px]">LINKEDIN</div>
+              <div class="text-slate-100 font-semibold">in/tannguyen369</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-slate-400">
+        <div>© 2026 Nguyen Trung Tan (ngtan369.cv) • Ho Chi Minh City, Vietnam</div>
+        <div>Built for Silicon &amp; Embedded Systems Engineering</div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Floating Toast Notification (Replaces alert()) -->
+  <div
+    id="toast-notification"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 border border-cyanSignal/60 shadow-xl shadow-cyanSignal/10 font-mono text-xs text-slate-100">
+      <span class="w-2 h-2 rounded-full bg-cyanSignal"></span>
+      <span id="toast-message">Copied ngtan369@gmail.com to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Vanilla JS Interactivity: Filter, Telemetry Drawer, Clipboard Copy & EN/VI Bilingual Toggle -->
+  <script>
+    // 1. Project Track Filtering
+    function filterProjects(track, btnElement) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-cyanSignal', 'text-slate-950');
+        btn.classList.add('text-slate-300');
+      });
+      btnElement.classList.remove('text-slate-300');
+      btnElement.classList.add('bg-cyanSignal', 'text-slate-950');
+
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach(card => {
+        const cardTracks = card.getAttribute('data-track') || '';
+        if (track === 'all' || cardTracks.includes(track)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 2. Toggle Vivado Telemetry Drawer on Flagship Project
+    function toggleTelemetryDrawer() {
+      const drawer = document.getElementById('telemetryDrawer');
+      const chevron = document.getElementById('telemetryChevron');
+      const isHidden = drawer.classList.contains('hidden');
+      if (isHidden) {
+        drawer.classList.remove('hidden');
+        chevron.style.transform = 'rotate(180deg)';
+      } else {
+        drawer.classList.add('hidden');
+        chevron.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    // 3. Copy Email with Fallback & Toast Notification
+    function copyEmail() {
+      const email = 'ngtan369@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(currentLang === 'en'
+          ? 'Copied ngtan369@gmail.com to clipboard!'
+          : 'Đã sao chép ngtan369@gmail.com vào bộ nhớ tạm!');
+      } catch (err) {
+        showToast('Email: ngtan369@gmail.com');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+
+    // 4. Bilingual Support (English / Vietnamese)
+    let currentLang = 'en';
+    const translations = {
+      en: {
+        navProjects: 'Projects',
+        navSkills: 'Tech Stack',
+        navExperience: 'Experience & Education',
+        navContact: 'Contact',
+        statusBadge: 'OPEN TO ROLES • HCMC, VN',
+        heroName: 'Nguyen Trung Tan',
+        heroRole: 'Computer Engineering Graduate — Embedded Systems & VLSI / FPGA Design Engineer',
+        heroSummary: 'B.Eng. in Computer Engineering from <strong class="text-slate-100 font-semibold">Ho Chi Minh City University of Technology (HCMUT – VNU, GPA 3.05/4.0)</strong>. Hands-on experience bridging bare-metal C/C++ firmware (RISC-V, ARM Cortex-M7, STM32), three-phase BLDC/PMSM FOC motor control, heterogeneous FPGA Edge-AI acceleration (Kria KV260), and RTL-to-GDSII ASIC Physical Design (Sky130 PDK, OpenLane 2, Cadence).',
+        btnExploreProjects: 'Explore Silicon & Firmware Projects',
+        btnPrint: 'Export PDF',
+        metric1Label: 'Achieved Fmax (KV260)',
+        metric1Sub: 'WNS +2.437 ns @ 100 MHz',
+        metric2Label: 'Custom Logic Power',
+        metric2Sub: '86 mW CNN + 23 mW RISC-V',
+        metric3Label: 'ASIC Physical Sign-Off',
+        metric3Sub: 'CV32E40P on Sky130nm',
+        metric4Label: 'Academic & English',
+        projectsEyebrow: '// SILICON, FPGA & EMBEDDED SYSTEMS',
+        projectsTitle: 'Featured Engineering Projects',
+        filterAll: 'All Engineering (6)',
+        filterVlsi: 'VLSI & FPGA',
+        filterEmbedded: 'Embedded & Motor Control',
+        p1Title: 'Heterogeneous RISC-V Edge-AI Accelerator on AMD Kria KV260 FPGA',
+        p1Desc: 'Architected a 3-tier heterogeneous SoC on Zynq UltraScale+ MPSoC combining quad-core ARM Cortex-A53 (PS) with an OpenHW CV32E40P RISC-V soft-core (with PULP DSP extensions) and a custom INT8 CNN hardware accelerator in Programmable Logic (PL). Supports dynamic model swapping via ABI v2.0 without FPGA re-synthesis.',
+        p1B1: '<strong class="text-slate-100">Custom CNN Datapath (72 PE):</strong> Designed 2-bank Line Buffer, 3×3 sliding window, 9×9 PE MAC array, Adder Tree, folded-bias ReLU &amp; INT8 Requantizer, and 2×2 MaxPooling controlled by a 6-state FSM.',
+        p1B2: '<strong class="text-slate-100">High-Bandwidth AXI4 &amp; IPC:</strong> Built AXI4-Lite control registers, AXI4-Stream + AXI-DMA (MM2S/S2MM) weight/feature streaming between DDR4 and on-chip BRAM, and BRAM Mailbox synchronization between ARM and RISC-V.',
+        p1B3: '<strong class="text-slate-100">Timing &amp; Resource Efficiency:</strong> Closed timing at 100 MHz (WNS +2.437 ns, TNS 0 ns across 127,111 endpoints, Fmax ~132.2 MHz) using only 28% LUT (33,183) and 3% DSP48E2 (37 blocks).',
+        p1B4: '<strong class="text-slate-100">Bit-Exact INT8 Inference:</strong> Deployed quantized VGG-Tiny &amp; VGG-A models via TensorFlow PTQ → C weight blobs, achieving 91.72% accuracy on Cats vs Dogs and 81.88% on ImageNette with 0% quantization gap vs TFLite.',
+        btnTelemetry: 'Inspect Vivado Post-Implementation Utilization & Power Report',
+        p2Title: 'RTL-to-GDSII Physical Implementation of RISC-V Core (CV32E40P)',
+        p2Desc: 'Executed complete ASIC physical design flow from synthesized netlist to sign-off GDSII layout for the industrial 4-stage pipeline OpenHW CV32E40P processor targeting Sky130 PDK.',
+        p2B1: 'Engineered Floorplan aspect ratio, macro/pin placement, and multi-layer VDD/VSS Power Grid rings to eliminate IR-drop hotspots and ensure congestion-free routing.',
+        p2B2: 'Performed Clock Tree Synthesis (CTS) and analyzed Static Timing Analysis (STA) reports, iteratively refining SDC constraints to resolve critical path delays in the 4-stage pipeline and multiplier blocks.',
+        p2B3: 'Achieved clean physical verification sign-off with <strong class="text-emerald-400">0 DRC and 0 LVS violations</strong>.',
+        p3Title: 'Three-Phase BLDC/PMSM Field-Oriented Control (FOC) Firmware',
+        p3Desc: 'Developed and validated real-time motor control firmware during Embedded Systems Internship at <strong class="text-slate-100">FIAI Limited Company (HEVOAUTO)</strong> on automotive-grade ST Stellar SR5E1E7 (ARM Cortex-M7).',
+        p3B1: 'Integrated Field-Oriented Control (FOC) loop with Clarke/Park transforms, PI current regulators, and SVPWM modulation driving an STDRIVE601 3-phase inverter stage.',
+        p3B2: 'Implemented Hall sensor electrical angle calibration, ADC current-sense synchronization, and hardware fault/over-current protection routines.',
+        p3B3: 'Executed bench validation measuring dynamic torque response, power consumption, and thermal/safety operating boundaries.',
+        p4Title: '8-Bit RISC CPU Architecture & FPGA Digital Clock RTL',
+        p4Desc: 'Designed custom RTL digital systems from behavioral Verilog modeling and waveform verification to Cadence physical implementation and FPGA board deployment.',
+        p4B1: '<strong class="text-slate-100">8-Bit RISC Processor:</strong> Architected decoupled Datapath and FSM Control Unit (Program Counter, ALU, Accumulator, Instruction Decoder, Memory) supporting 8 core opcodes, verified in Cadence Innovus flow.',
+        p4B2: '<strong class="text-slate-100">Arty Z7 Real-Time Clock:</strong> Synthesized precision clock divider, BCD counters, and time-multiplexed 7-segment display controller in Verilog HDL on Digilent Arty Z7 FPGA.',
+        p5Title: 'STM32 Bare-Metal Peripheral Drivers & Secure Access Control',
+        p5Desc: 'Built register-level C/C++ device drivers and dual-MCU edge telemetry systems combining deterministic STM32 local control with ESP32 wireless connectivity.',
+        p5B1: 'Wrote custom bare-metal C libraries for MFRC522 RFID (SPI) and LCD1602 (I2C) on STM32, bridged via UART to ESP32 for real-time server access logging and OTA updates.',
+        p5B2: 'Developed industrial embedded C/C++ firmware modules during internship at Lotus Vietnam Electronic Co. (May – Aug 2025).',
+        p6Title: 'POSIX Multithreaded Operating System & Virtual Memory Simulator',
+        p6Desc: 'Implemented an OS kernel simulator in C modeling multi-level virtual memory paging, TLB address translation cache, preemptive CPU scheduling queues, and synchronized concurrent process execution via <code class="font-mono text-cyanSignal">pthread</code> mutexes and condition variables.',
+        skillsEyebrow: '// EDA FLOWS, SILICON & FIRMWARE TOOLCHAIN',
+        skillsTitle: 'Technical Competency Matrix',
+        skillCat1: 'VLSI & ASIC Physical Design',
+        skillCat2: 'Digital Logic & FPGA Architecture',
+        skillCat3: 'Embedded Firmware & Motor Control',
+        skillCat4: 'EDA Automation, Scripting & Tooling',
+        expEyebrow: '// INDUSTRY & ACADEMIC LEADERSHIP',
+        expTitle: 'Engineering Experience',
+        exp1Role: 'Embedded Systems Intern',
+        exp1B1: '• Integrated three-phase Field-Oriented Control (FOC) algorithms for BLDC/PMSM motors on ST Stellar SR5E1E7 (ARM Cortex-M7).',
+        exp1B2: '• Conducted hardware-in-the-loop operational stability, power consumption, and safety boundary verification.',
+        exp2Role: 'Embedded C/C++ Firmware Intern',
+        exp2B1: '• Developed and debugged embedded C/C++ firmware modules for microcontroller-based electronic & IoT devices.',
+        exp2B2: '• Implemented low-level peripheral communication routines (SPI, I2C, UART) and hardware bring-up diagnostics.',
+        exp3Role: 'Active Member — Digital Logic & Verilog',
+        exp3B1: 'Participated in hardware logic design workshops, Verilog HDL training labs, and peer mentoring in computer architecture.',
+        eduEyebrow: '// ACADEMIC CREDENTIALS',
+        eduTitle: 'Education & Certifications',
+        eduUni: 'Ho Chi Minh City University of Technology (HCMUT – VNU)',
+        eduMajor: 'Bachelor of Engineering in Computer Engineering (Full-Time)',
+        eduRank: 'Good (Khá)',
+        certTitle: 'Verified Certifications & Training',
+        contactTitle: 'Ready for Embedded Firmware & VLSI Engineering Roles',
+        contactDesc: 'Available for full-time positions in Embedded Software/Firmware, Motor Control, FPGA Design, and ASIC Physical Design in Ho Chi Minh City or remote.'
+      },
+      vi: {
+        navProjects: 'Dự án',
+        navSkills: 'Kỹ năng',
+        navExperience: 'Kinh nghiệm & Học vấn',
+        navContact: 'Liên hệ',
+        statusBadge: 'SẴN SÀNG NHẬN VIỆC • TP.HCM',
+        heroName: 'Nguyễn Trung Tấn',
+        heroRole: 'Kỹ sư Kỹ thuật Máy tính — Lập trình Nhúng (Embedded) & Thiết kế Vi mạch VLSI / FPGA',
+        heroSummary: 'Tốt nghiệp Cử nhân Kỹ thuật Máy tính tại <strong class="text-slate-100 font-semibold">Trường Đại học Bách khoa – ĐHQG TP.HCM (HCMUT, GPA 3.05/4.0)</strong>. Có kinh nghiệm thực chiến từ lập trình Firmware C/C++ bare-metal (RISC-V, ARM Cortex-M7, STM32), điều khiển động cơ 3 pha BLDC/PMSM FOC, tăng tốc phần cứng Edge-AI trên FPGA (Kria KV260) đến thiết kế vật lý vi mạch ASIC RTL-to-GDSII (Sky130 PDK, OpenLane 2, Cadence).',
+        btnExploreProjects: 'Xem Dự Án Vi Mạch & Nhúng',
+        btnPrint: 'Xuất PDF',
+        metric1Label: 'Tần số Fmax (KV260)',
+        metric1Sub: 'WNS +2.437 ns tại 100 MHz',
+        metric2Label: 'Công suất Logic Tùy biến',
+        metric2Sub: '86 mW CNN + 23 mW RISC-V',
+        metric3Label: 'Sign-Off Vật Lý ASIC',
+        metric3Sub: 'CV32E40P trên tiến trình Sky130nm',
+        metric4Label: 'Học thuật & Ngoại ngữ',
+        projectsEyebrow: '// VI MẠCH SILICON, FPGA & HỆ THỐNG NHÚNG',
+        projectsTitle: 'Dự Án Kỹ Thuật Tiêu Biểu',
+        filterAll: 'Tất cả dự án (6)',
+        filterVlsi: 'VLSI & FPGA',
+        filterEmbedded: 'Nhúng & Điều khiển Động cơ',
+        p1Title: 'Nền tảng Tăng tốc Edge-AI Dị thể RISC-V trên FPGA AMD Kria KV260',
+        p1Desc: 'Thiết kế kiến trúc SoC dị thể 3 tầng trên Zynq UltraScale+ MPSoC kết hợp ARM Cortex-A53 (PS) với lõi mềm RISC-V OpenHW CV32E40P (mở rộng tập lệnh PULP DSP) và bộ tăng tốc phần cứng CNN INT8 trên FPGA (PL). Hỗ trợ nạp đổi mô hình AI động qua chuẩn ABI v2.0 mà không cần tổng hợp lại phần cứng.',
+        p1B1: '<strong class="text-slate-100">Datapath CNN Tùy biến (72 PE):</strong> Thiết kế Line Buffer 2-bank, cửa sổ trượt 3×3, mảng nhân cộng 9×9 PE MAC, cây cộng (Adder Tree), khối ReLU &amp; lượng tử hóa INT8 tích hợp bias và MaxPooling 2×2 điều khiển bởi FSM 6 trạng thái.',
+        p1B2: '<strong class="text-slate-100">Giao tiếp Băng thông cao AXI4 &amp; IPC:</strong> Xây dựng thanh ghi điều khiển AXI4-Lite, luồng truyền dữ liệu AXI4-Stream + AXI-DMA (MM2S/S2MM) giữa DDR4 và BRAM nội chip, cùng cơ chế đồng bộ Mailbox qua BRAM giữa ARM và RISC-V.',
+        p1B3: '<strong class="text-slate-100">Tối ưu Timing &amp; Tài nguyên:</strong> Đạt Timing Closure ở 100 MHz (WNS +2.437 ns, TNS 0 ns trên 127.111 endpoints, Fmax ~132.2 MHz), chỉ tiêu thụ 28% LUT (33.183) và 3% DSP48E2 (37 khối).',
+        p1B4: '<strong class="text-slate-100">Suy luận INT8 Chính xác từng Bit:</strong> Triển khai mô hình VGG-Tiny &amp; VGG-A lượng tử hóa từ TensorFlow PTQ sang mảng trọng số C, đạt độ chính xác 91.72% trên Cats vs Dogs và 81.88% trên ImageNette, khớp 100% kết quả TFLite.',
+        btnTelemetry: 'Xem Báo Cáo Tài Nguyên & Công Suất Thực Tế trên Vivado',
+        p2Title: 'Thiết kế Vật lý ASIC (RTL-to-GDSII) cho Lõi Vi xử lý RISC-V CV32E40P',
+        p2Desc: 'Thực hiện trọn vẹn quy trình thiết kế vật lý vi mạch từ mã tổng hợp (Netlist) đến bản vẽ layout GDSII hoàn chỉnh cho lõi xử lý công nghiệp 4 tầng pipeline OpenHW CV32E40P trên thư viện SkyWater 130nm.',
+        p2B1: 'Thiết kế Floorplan, bố trí chân I/O và mạng cấp nguồn đa lớp VDD/VSS Power Grid nhằm triệt tiêu sụt áp (IR-drop) và tối ưu mật độ đi dây.',
+        p2B2: 'Thực hiện tổng hợp cây xung nhịp (CTS), phân tích tĩnh thời gian (STA) và tinh chỉnh ràng buộc SDC để xử lý đường găng (critical path) tại khối ALU và bộ nhân.',
+        p2B3: 'Hoàn tất kiểm tra vật lý sign-off sạch lỗi với <strong class="text-emerald-400">0 lỗi DRC và 0 lỗi LVS</strong>.',
+        p3Title: 'Firmware Điều khiển Động cơ 3 Pha BLDC/PMSM theo Thuật toán FOC',
+        p3Desc: 'Phát triển và kiểm thử firmware điều khiển động cơ thời gian thực trong kỳ thực tập Kỹ sư Nhúng tại <strong class="text-slate-100">Công ty TNHH FIAI (HEVOAUTO)</strong> trên dòng vi điều khiển chuẩn ô tô ST Stellar SR5E1E7 (ARM Cortex-M7).',
+        p3B1: 'Tích hợp vòng điều khiển định hướng từ trường (FOC) gồm biến đổi Clarke/Park, bộ điều khiển dòng PI và điều chế SVPWM lái tầng nghịch lưu 3 pha STDRIVE601.',
+        p3B2: 'Lập trình hiệu chuẩn góc điện cảm biến Hall, đồng bộ lấy mẫu dòng điện ADC và các cơ chế bảo vệ quá dòng, ngắt an toàn phần cứng.',
+        p3B3: 'Đo kiểm thực nghiệm đáp ứng mô-men xoắn động, công suất tiêu thụ và giới hạn vận hành an toàn của hệ thống truyền động.',
+        p4Title: 'Thiết kế RTL Vi xử lý RISC 8-Bit & Đồng hồ Số Thời gian thực trên FPGA',
+        p4Desc: 'Thiết kế hệ thống số bằng Verilog HDL từ mô phỏng dạng sóng đến hiện thực vật lý trên công cụ Cadence và nạp kiểm thử trên bo mạch FPGA.',
+        p4B1: '<strong class="text-slate-100">Vi xử lý RISC 8-Bit:</strong> Tách biệt khối xử lý dữ liệu (Datapath: PC, ALU, Accumulator, Decoder, Memory) và bộ điều khiển FSM hỗ trợ 8 tập lệnh cơ bản, chạy quy trình layout trên Cadence Innovus.',
+        p4B2: '<strong class="text-slate-100">Đồng hồ số trên Arty Z7:</strong> Thiết kế bộ chia xung chính xác, bộ đếm BCD và mạch quét LED 7 đoạn đa hợp bằng Verilog HDL trên kit FPGA Digilent Arty Z7.',
+        p5Title: 'Lập trình Driver Bare-Metal STM32 & Hệ thống Kiểm soát Ra vào Bảo mật',
+        p5Desc: 'Xây dựng thư viện điều khiển ngoại vi mức thanh ghi bằng C/C++ và hệ thống giám sát kết hợp điều khiển cục bộ trên STM32 với truyền thông không dây ESP32.',
+        p5B1: 'Viết driver C thuần cho module RFID MFRC522 (SPI) và màn hình LCD1602 (I2C) trên STM32, giao tiếp UART với ESP32 để ghi nhật ký truy cập lên máy chủ và cập nhật OTA.',
+        p5B2: 'Phát triển firmware C/C++ cho thiết bị điện tử &amp; IoT nhúng trong kỳ thực tập tại Công ty Điện tử Lotus Việt Nam (05/2025 – 08/2025).',
+        p6Title: 'Mô phỏng Hệ điều hành Đa luồng POSIX & Quản lý Bộ nhớ Ảo',
+        p6Desc: 'Xây dựng trình mô phỏng nhân hệ điều hành bằng ngôn ngữ C trên Linux: phân trang bộ nhớ ảo (Paging), bộ đệm dịch địa chỉ TLB, lập lịch CPU đa hàng đợi và đồng bộ tiến trình song song bằng thư viện <code class="font-mono text-cyanSignal">pthread</code>.',
+        skillsEyebrow: '// QUY TRÌNH EDA, VI MẠCH & CÔNG CỤ NHÚNG',
+        skillsTitle: 'Năng Lực Kỹ Thuật Chuyên Môn',
+        skillCat1: 'Thiết kế Vi mạch VLSI & ASIC Physical Design',
+        skillCat2: 'Thiết kế Logic Số & Kiến trúc FPGA',
+        skillCat3: 'Lập trình Nhúng & Điều khiển Động cơ',
+        skillCat4: 'Tự động hóa EDA, Scripting & Công cụ',
+        expEyebrow: '// KINH NGHIỆM THỰC TẬP & HOẠT ĐỘNG HỌC THUẬT',
+        expTitle: 'Kinh Nghiệm Kỹ Thuật',
+        exp1Role: 'Thực tập sinh Hệ thống Nhúng (Embedded Intern)',
+        exp1B1: '• Tích hợp thuật toán điều khiển FOC cho động cơ 3 pha BLDC/PMSM trên vi điều khiển ST Stellar SR5E1E7 (ARM Cortex-M7).',
+        exp1B2: '• Thực hiện đo kiểm khả năng vận hành, mức tiêu thụ năng lượng và độ an toàn của hệ thống điều khiển.',
+        exp2Role: 'Thực tập sinh Lập trình C/C++ Nhúng',
+        exp2B1: '• Lập trình và gỡ lỗi firmware C/C++ cho các thiết bị điện tử và hệ thống nhúng IoT.',
+        exp2B2: '• Xây dựng các hàm giao tiếp ngoại vi mức thấp (SPI, I2C, UART) và kiểm thử phần cứng bo mạch.',
+        exp3Role: 'Thành viên Tích cực — Thiết kế Logic & Verilog',
+        exp3B1: 'Tham gia các buổi đào tạo chuyên sâu về thiết kế mạch số, lập trình Verilog HDL và kiến trúc máy tính tại CLB Học thuật Kỹ thuật Máy tính (CEAC – HCMUT).',
+        eduEyebrow: '// BẰNG CẤP & CHỨNG CHỈ',
+        eduTitle: 'Học Vấn & Chứng Chỉ',
+        eduUni: 'Trường Đại học Bách khoa – ĐHQG TP.HCM (HCMUT)',
+        eduMajor: 'Cử nhân Kỹ thuật Máy tính (Hệ Chính quy)',
+        eduRank: 'Loại Khá (Good)',
+        certTitle: 'Chứng Chỉ & Khóa Đào Tạo Chuyên Sâu',
+        contactTitle: 'Sẵn sàng cho các vị trí Kỹ sư Nhúng (Embedded) & Vi mạch VLSI',
+        contactDesc: 'Tìm kiếm cơ hội làm việc toàn thời gian ở các vị trí Embedded Firmware, Điều khiển Động cơ, Thiết kế FPGA và ASIC Physical Design tại TP.HCM.'
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'vi' : 'en';
+      const dict = translations[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+      showToast(currentLang === 'vi'
+        ? 'Đã chuyển sang giao diện Tiếng Việt'
+        : 'Switched interface to English');
+    }
+  </script>
+</body>
+</html>
