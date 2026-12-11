@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f6f2">
-  <title>Nguyen Trung Tan — Embedded Systems Engineer</title>
+  <title>Nguyen Trung Tan's Portfolio</title>
   <meta name="description" content="Nguyen Trung Tan is a Computer Engineering graduate focused on embedded systems, firmware, and FPGA design.">
   <style>
     :root {
@@ -64,6 +64,12 @@
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
     .tag { color: #59635a; font-size: 11px; }
     .tag + .tag::before { content: "·"; margin-right: 7px; color: #a0a79e; }
+    .detail-toggle { margin-top: 16px; padding: 0; border: 0; background: transparent; color: var(--green); font-size: 12px; font-weight: 700; text-decoration: underline; text-decoration-color: #aeb6ad; text-underline-offset: 4px; cursor: pointer; }
+    .detail-toggle:hover { color: var(--ink); }
+    .project-details { margin-top: 18px; padding: 18px 20px; border-left: 2px solid #b9c9b9; background: rgba(232,238,232,.55); }
+    .project-details h4 { margin: 0 0 5px; font-size: 13px; }
+    .project-details p { margin: 0 0 15px; color: var(--muted); font-size: 13px; }
+    .project-details p:last-child { margin-bottom: 0; }
     .experience { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
     .experience h3 { margin: 0 0 22px; font-family: var(--serif); font-size: 27px; font-weight: 500; }
     .timeline { border-left: 1px solid #cbd1c9; }
@@ -189,8 +195,17 @@
           <div><div class="work-kind" data-en="Capstone · FPGA" data-vi="Đồ án tốt nghiệp · FPGA">Capstone · FPGA</div><span class="work-year">2025–2026</span></div>
           <div>
             <h3 data-en="RISC-V Edge-AI platform" data-vi="Nền tảng Edge-AI dùng RISC-V">RISC-V Edge-AI platform</h3>
-            <p data-en="A Kria KV260 platform combining a RISC-V processor with a custom INT8 CNN accelerator. I worked on the MobileNetV1 inference path, model deployment, and communication between the processor and accelerator." data-vi="Nền tảng Kria KV260 kết hợp bộ xử lý RISC-V với bộ tăng tốc CNN INT8. Mình tham gia phát triển luồng suy luận MobileNetV1, triển khai mô hình và giao tiếp giữa bộ xử lý với bộ tăng tốc.">A Kria KV260 platform combining a RISC-V processor with a custom INT8 CNN accelerator. I worked on the MobileNetV1 inference path, model deployment, and communication between the processor and accelerator.</p>
-            <div class="tags"><span class="tag">C</span><span class="tag">RISC-V</span><span class="tag">AXI</span><span class="tag">Vivado</span></div>
+            <p data-en="A Kria KV260 platform combining a RISC-V processor with a custom INT8 CNN accelerator. I worked on the VGG-style inference flow, model deployment, and communication between the processor and accelerator." data-vi="Nền tảng Kria KV260 kết hợp bộ xử lý RISC-V với bộ tăng tốc CNN INT8. Mình tham gia xây dựng luồng suy luận các mô hình VGG, triển khai mô hình và giao tiếp giữa bộ xử lý với bộ tăng tốc.">A Kria KV260 platform combining a RISC-V processor with a custom INT8 CNN accelerator. I worked on the VGG-style inference flow, model deployment, and communication between the processor and accelerator.</p>
+            <div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">Bare-metal</span><span class="tag">RISC-V</span><span class="tag">AXI</span><span class="tag">Vivado</span></div>
+            <button class="detail-toggle" type="button" aria-expanded="false" aria-controls="capstone-details" data-en="Detail" data-vi="Chi tiết">Detail</button>
+            <div class="project-details" id="capstone-details" hidden>
+              <h4 data-en="Python model pipeline and runtime" data-vi="Pipeline mô hình và runtime Python">Python model pipeline and runtime</h4>
+              <p data-en="Python notebooks train and quantize VGG-style models to INT8, then export the layer table and weights for the FPGA. On the KV260, PYNQ Python on the ARM processor loads and preprocesses images, starts inference, and handles the results." data-vi="Notebook Python dùng để huấn luyện, lượng tử hóa mô hình VGG sang INT8 và xuất bảng layer cùng trọng số cho FPGA. Trên KV260, PYNQ Python chạy trên ARM để nạp và tiền xử lý ảnh, khởi chạy suy luận và xử lý kết quả.">Python notebooks train and quantize VGG-style models to INT8, then export the layer table and weights for the FPGA. On the KV260, PYNQ Python on the ARM processor loads and preprocesses images, starts inference, and handles the results.</p>
+              <h4 data-en="RISC-V bare-metal firmware and startup.s" data-vi="Firmware bare-metal RISC-V và startup.s">RISC-V bare-metal firmware and startup.s</h4>
+              <p data-en="The CV32E40P runs C firmware without an operating system. It schedules DMA transfers and configures the CNN accelerator layer by layer. The startup.s reset handler initializes the stack, clears .bss, copies .data when needed, and then jumps to main()." data-vi="CV32E40P chạy firmware C không cần hệ điều hành, phụ trách lập lịch DMA và cấu hình bộ tăng tốc CNN theo từng layer. Reset handler trong startup.s khởi tạo stack, xóa vùng .bss, sao chép .data khi cần rồi chuyển đến main().">The CV32E40P runs C firmware without an operating system. It schedules DMA transfers and configures the CNN accelerator layer by layer. The startup.s reset handler initializes the stack, clears .bss, copies .data when needed, and then jumps to main().</p>
+              <h4 data-en="Hardware and inference flow" data-vi="Phần cứng và luồng suy luận">Hardware and inference flow</h4>
+              <p data-en="A custom 3×3 INT8 convolution accelerator in the FPGA programmable logic works with the RISC-V core. The project report describes end-to-end image classification experiments using VGG-Tiny on Cats vs Dogs and VGG-A on ImageNette." data-vi="Bộ tăng tốc tích chập INT8 3×3 được thiết kế riêng trong programmable logic phối hợp với lõi RISC-V. Báo cáo mô tả thử nghiệm phân loại ảnh end-to-end với VGG-Tiny trên Cats vs Dogs và VGG-A trên ImageNette.">A custom 3×3 INT8 convolution accelerator in the FPGA programmable logic works with the RISC-V core. The project report describes end-to-end image classification experiments using VGG-Tiny on Cats vs Dogs and VGG-A on ImageNette.</p>
+            </div>
           </div>
         </article>
         <article class="work-item">
@@ -288,6 +303,13 @@
     (function () {
       var currentLanguage = "en";
       var toggle = document.getElementById("languageToggle");
+      var detailToggle = document.querySelector(".detail-toggle");
+      var projectDetails = document.getElementById("capstone-details");
+      detailToggle.addEventListener("click", function () {
+        var isExpanded = detailToggle.getAttribute("aria-expanded") === "true";
+        detailToggle.setAttribute("aria-expanded", String(!isExpanded));
+        projectDetails.hidden = isExpanded;
+      });
       toggle.addEventListener("click", function () {
         currentLanguage = currentLanguage === "en" ? "vi" : "en";
         document.documentElement.lang = currentLanguage;
