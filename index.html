@@ -27,76 +27,78 @@
     a:hover { color: var(--green); }
     button { font: inherit; }
     .wrap { width: min(1040px, calc(100% - 48px)); margin: 0 auto; }
-    .site-header { position: sticky; top: 0; z-index: 10; background: rgba(247,246,242,.96); border-bottom: 1px solid var(--line); }
+    .site-header { position: sticky; top: 0; z-index: 10; background: rgba(232,238,232,.96); border-bottom: 1px solid #d6dfd6; backdrop-filter: blur(12px); }
     .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { font-family: var(--serif); font-size: 21px; font-weight: 700; letter-spacing: -.03em; }
-    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: 13px; }
-    .nav-links a:hover { color: var(--ink); }
-    .lang { border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 7px 10px; border-radius: 4px; font-size: 12px; cursor: pointer; }
-    .lang:hover { border-color: var(--green); }
+    .brand { font-family: var(--serif); font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
+    .nav-links { display: flex; align-items: center; gap: 3px; padding: 5px; border: 1px solid #d5e0d5; border-radius: 999px; background: rgba(232,238,232,.88); color: var(--muted); font-size: 14px; }
+    .nav-links a { display: block; padding: 7px 11px; border-radius: 999px; white-space: nowrap; transition: background .18s ease, color .18s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { background: var(--white); color: var(--green); }
+    .lang { border: 1px solid #cbd9cd; background: var(--white); color: var(--green); padding: 7px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .lang:hover { border-color: var(--green); background: #dce8dc; }
     main { padding-bottom: 60px; }
     .hero { display: grid; grid-template-columns: 1.12fr .88fr; gap: 88px; align-items: center; padding: 90px 0 78px; }
-    .eyebrow { color: var(--green); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; }
-    h1 { max-width: 620px; margin: 17px 0 18px; font-family: var(--serif); font-size: clamp(46px, 6.5vw, 74px); font-weight: 500; letter-spacing: -.055em; line-height: .99; }
-    .role { color: var(--green); font-size: 16px; font-weight: 600; }
-    .intro { max-width: 590px; color: #515a52; font-size: 16px; line-height: 1.8; }
-    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 27px; font-size: 13px; font-weight: 600; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; }
+    h1 { max-width: 620px; margin: 17px 0 18px; font-family: var(--serif); font-size: clamp(48px, 6.6vw, 76px); font-weight: 500; letter-spacing: -.055em; line-height: .99; }
+    .role { color: var(--green); font-size: 17px; font-weight: 600; }
+    .intro { max-width: 590px; color: #515a52; font-size: 17px; line-height: 1.8; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 27px; font-size: 14px; font-weight: 600; }
     .button { display: inline-flex; align-items: center; justify-content: center; padding: 11px 16px; border-radius: 4px; background: var(--green); color: white; }
     .button:hover { color: white; background: #294b38; }
     .text-link { text-decoration: underline; text-decoration-color: #aeb6ad; text-underline-offset: 4px; }
     .about-note { padding: 8px 0 8px 26px; border-left: 2px solid #b9c9b9; }
-    .about-note h2 { margin: 0 0 14px; font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: -.03em; }
-    .about-note p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .about-note h2 { margin: 0 0 14px; font-family: var(--serif); font-size: 27px; font-weight: 500; letter-spacing: -.03em; }
+    .about-note p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
     .about-note p:last-child { margin-bottom: 0; }
     .section { padding: 58px 0; border-top: 1px solid var(--line); }
     .section-head { display: grid; grid-template-columns: 230px 1fr; gap: 36px; margin-bottom: 30px; }
-    .section-head h2 { margin: 0; font-family: var(--serif); font-size: 34px; font-weight: 500; letter-spacing: -.04em; line-height: 1.1; }
-    .section-head p { margin: 3px 0 0; max-width: 620px; color: var(--muted); font-size: 14px; }
+    .section-head h2 { margin: 0; font-family: var(--serif); font-size: 35px; font-weight: 500; letter-spacing: -.04em; line-height: 1.1; }
+    .section-head p { margin: 3px 0 0; max-width: 620px; color: var(--muted); font-size: 15px; }
     .skills-list { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 56px; }
     .skill-row { padding: 19px 0; border-top: 1px solid var(--line); }
-    .skill-row h3 { margin: 0 0 7px; font-size: 14px; font-weight: 700; }
-    .skill-row p { margin: 0; color: var(--muted); font-size: 13px; }
+    .skill-row h3 { margin: 0 0 7px; font-size: 15px; font-weight: 700; }
+    .skill-row p { margin: 0; color: var(--muted); font-size: 14px; }
+    .networking-note, .interest-card { max-width: 760px; padding: 20px 24px; border-left: 2px solid #b9c9b9; background: var(--white); }
+    .networking-note p, .interest-card p { margin: 0; color: var(--muted); font-size: 15px; }
     .work-list { border-top: 1px solid var(--line); }
     .work-item { display: grid; grid-template-columns: 190px 1fr; gap: 34px; padding: 27px 0; border-bottom: 1px solid var(--line); }
-    .work-kind { color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
-    .work-year { display: block; margin-top: 5px; color: #858c83; font-size: 12px; }
-    .work-item h3 { margin: 0 0 7px; font-family: var(--serif); font-size: 23px; font-weight: 500; letter-spacing: -.025em; line-height: 1.25; }
-    .work-item p { max-width: 680px; margin: 0; color: var(--muted); font-size: 14px; }
+    .work-kind { color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .work-year { display: block; margin-top: 5px; color: #858c83; font-size: 13px; }
+    .work-item h3 { margin: 0 0 7px; font-family: var(--serif); font-size: 24px; font-weight: 500; letter-spacing: -.025em; line-height: 1.25; }
+    .work-item p { max-width: 680px; margin: 0; color: var(--muted); font-size: 15px; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
-    .tag { color: #59635a; font-size: 11px; }
+    .tag { color: #59635a; font-size: 12px; }
     .tag + .tag::before { content: "·"; margin-right: 7px; color: #a0a79e; }
-    .detail-toggle { margin-top: 16px; padding: 0; border: 0; background: transparent; color: var(--green); font-size: 12px; font-weight: 700; text-decoration: underline; text-decoration-color: #aeb6ad; text-underline-offset: 4px; cursor: pointer; }
+    .detail-toggle { margin-top: 16px; padding: 0; border: 0; background: transparent; color: var(--green); font-size: 13px; font-weight: 700; text-decoration: underline; text-decoration-color: #aeb6ad; text-underline-offset: 4px; cursor: pointer; }
     .detail-toggle:hover { color: var(--ink); }
     .project-details { margin-top: 18px; padding: 18px 20px; border-left: 2px solid #b9c9b9; background: rgba(232,238,232,.55); }
-    .project-details h4 { margin: 0 0 5px; font-size: 13px; }
-    .project-details p { margin: 0 0 15px; color: var(--muted); font-size: 13px; }
+    .project-details h4 { margin: 0 0 5px; font-size: 14px; }
+    .project-details p { margin: 0 0 15px; color: var(--muted); font-size: 14px; }
     .project-details p:last-child { margin-bottom: 0; }
     .experience { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
-    .experience h3 { margin: 0 0 22px; font-family: var(--serif); font-size: 27px; font-weight: 500; }
+    .experience h3 { margin: 0 0 22px; font-family: var(--serif); font-size: 28px; font-weight: 500; }
     .timeline { border-left: 1px solid #cbd1c9; }
     .job { position: relative; padding: 0 0 25px 20px; }
     .job::before { content: ""; position: absolute; top: 8px; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
-    .job h4 { margin: 0; font-size: 14px; }
-    .job .meta { color: var(--muted); font-size: 12px; }
-    .job p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .job h4 { margin: 0; font-size: 15px; }
+    .job .meta { color: var(--muted); font-size: 13px; }
+    .job p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
     .education { padding: 0 0 20px; }
-    .education h4 { margin: 0; font-size: 14px; }
-    .education p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .education h4 { margin: 0; font-size: 15px; }
+    .education p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
     .contact { display: flex; align-items: end; justify-content: space-between; gap: 30px; padding: 42px; background: var(--green-soft); }
-    .contact h2 { margin: 8px 0 8px; font-family: var(--serif); font-size: 35px; font-weight: 500; letter-spacing: -.04em; line-height: 1.1; }
-    .contact p { margin: 0; max-width: 560px; color: #5f6b61; font-size: 14px; }
-    .contact-links { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13px; font-weight: 600; }
-    footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; color: #858c83; font-size: 11px; }
+    .contact h2 { margin: 8px 0 8px; font-family: var(--serif); font-size: 36px; font-weight: 500; letter-spacing: -.04em; line-height: 1.1; }
+    .contact p { margin: 0; max-width: 560px; color: #5f6b61; font-size: 15px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 14px; font-weight: 600; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; color: #858c83; font-size: 12px; }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 36px, 600px); }
-      .nav { min-height: 62px; }
-      .nav-links { gap: 15px; }
-      .nav-links a:nth-child(2) { display: none; }
+      .nav { min-height: 62px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; padding: 10px 0; }
+      .nav-links { width: 100%; max-width: 100%; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
       .hero { grid-template-columns: 1fr; gap: 32px; padding: 65px 0 54px; }
       .about-note { max-width: 560px; }
       .section { padding: 44px 0; }
       .section-head { grid-template-columns: 1fr; gap: 12px; }
-      .section-head h2 { font-size: 30px; }
+      .section-head h2 { font-size: 31px; }
       .skills-list { column-gap: 28px; }
       .work-item { grid-template-columns: 125px 1fr; gap: 20px; }
       .experience { gap: 36px; }
@@ -104,14 +106,14 @@
     }
     @media (max-width: 500px) {
       .wrap { width: calc(100% - 32px); }
-      .nav-links { gap: 12px; font-size: 12px; }
-      .nav-links a:nth-child(1) { display: none; }
+      .nav-links { gap: 2px; font-size: 13px; }
+      .nav-links a { padding: 6px 9px; }
       .hero { padding-top: 52px; }
-      .intro { font-size: 15px; }
+      .intro { font-size: 16px; }
       .skills-list, .experience { grid-template-columns: 1fr; }
       .work-item { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
-      .work-item h3 { font-size: 21px; }
-      .contact h2 { font-size: 30px; }
+      .work-item h3 { font-size: 22px; }
+      .contact h2 { font-size: 31px; }
       footer { flex-direction: column; gap: 4px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -125,8 +127,10 @@
       <a class="brand" href="#top">Tân Nguyễn</a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#skills" data-en="Skills" data-vi="Kỹ năng">Skills</a>
-        <a href="#work" data-en="Selected work" data-vi="Dự án">Selected work</a>
+        <a href="#work" data-en="Projects" data-vi="Dự án">Projects</a>
+        <a href="#experience" data-en="Experience" data-vi="Kinh nghiệm">Experience</a>
         <a href="#about" data-en="About" data-vi="Giới thiệu">About</a>
+        <a href="#personal-interests" data-en="Interests" data-vi="Sở thích">Interests</a>
         <a href="#contact" data-en="Contact" data-vi="Liên hệ">Contact</a>
         <button class="lang" id="languageToggle" type="button" aria-label="Switch language">VI</button>
       </nav>
@@ -276,6 +280,26 @@
           <h4 data-en="Additional study" data-vi="Học tập bổ sung">Additional study</h4>
           <p data-en="ASIC synthesis, static timing analysis, and physical design (Cadence + Synopsys flow)." data-vi="Tổng hợp ASIC, phân tích timing tĩnh và thiết kế vật lý (quy trình Cadence + Synopsys).">ASIC synthesis, static timing analysis, and physical design (Cadence + Synopsys flow).</p>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="networking">
+      <div class="section-head">
+        <h2 data-en="Computer networking" data-vi="Mạng máy tính">Computer networking</h2>
+        <p data-en="A supporting skill alongside my main focus in embedded systems and FPGA design." data-vi="Kiến thức bổ trợ bên cạnh định hướng chính của mình về hệ thống nhúng và thiết kế FPGA.">A supporting skill alongside my main focus in embedded systems and FPGA design.</p>
+      </div>
+      <div class="networking-note">
+        <p data-en="Foundational knowledge of TCP/IP and LAN/WAN. In a Cisco Packet Tracer bank-network project, I practiced subnetting, VLANs, inter-VLAN routing, static routes, NAT, ACLs, and basic firewall rules." data-vi="Có kiến thức nền tảng về TCP/IP và LAN/WAN. Trong dự án mô phỏng mạng ngân hàng bằng Cisco Packet Tracer, mình thực hành chia subnet, VLAN, định tuyến liên VLAN, static route, NAT, ACL và các luật firewall cơ bản.">Foundational knowledge of TCP/IP and LAN/WAN. In a Cisco Packet Tracer bank-network project, I practiced subnetting, VLANs, inter-VLAN routing, static routes, NAT, ACLs, and basic firewall rules.</p>
+      </div>
+    </section>
+
+    <section class="section" id="personal-interests">
+      <div class="section-head">
+        <h2 data-en="Personal interests" data-vi="Sở thích cá nhân">Personal interests</h2>
+        <p data-en="A few things I enjoy outside of engineering." data-vi="Một vài điều mình yêu thích ngoài công việc kỹ thuật.">A few things I enjoy outside of engineering.</p>
+      </div>
+      <div class="interest-card">
+          <p data-en="I enjoy watching films, listening to music, going out with friends, and traveling. I’m also interested in learning Chinese and Japanese and exploring their cultures." data-vi="Mình thích xem phim, nghe nhạc, đi chơi cùng bạn bè và du lịch. Mình cũng thích tìm hiểu ngôn ngữ và văn hóa Trung Quốc, Nhật Bản.">I enjoy watching films, listening to music, going out with friends, and traveling. I’m also interested in learning Chinese and Japanese and exploring their cultures.</p>
       </div>
     </section>
 
